@@ -4,6 +4,15 @@ A full-stack web application designed to manage
 IT support tickets, assets, maintenance schedules
 and technical troubleshooting.
 
+## Live Demo
+
+**Website:** https://ticket-management-system-zi8q.onrender.com
+
+Hosted on Render (free plan). The first load may take
+30-60 seconds because the service sleeps after inactivity.
+
+Login username: `admin`
+
 ## Technologies
 
 - HTML5
@@ -53,14 +62,30 @@ Username: admin
 Password: The password configured during
 first-time database initialization.
 
+## Deployment (Render)
+
+- Build Command: `npm install`
+- Start Command: `npm start`
+
+Environment variables:
+
+| Key | Description |
+|---|---|
+| `NODE_VERSION` | `22.13.0` |
+| `SESSION_SECRET` | Long random string |
+| `ADMIN_PASSWORD` | Admin password (minimum 10 characters) |
+
 ## Limitations
 
-This is a local development and learning project.
+This is a learning project.
 It currently supports administrator access only.
 
-Production deployment requires additional
-security controls, HTTPS, persistent sessions,
-rate limiting and role-based authorization.
+On the free hosting plan the SQLite database may reset
+after a restart or redeploy.
+
+Production use requires additional security controls,
+persistent sessions, rate limiting and role-based
+authorization.
 
 ## Future Enhancements
 
@@ -71,7 +96,6 @@ rate limiting and role-based authorization.
 - SLA tracking
 - Activity logs
 - Database backup and restore
-- Cloud deployment
 
 ## Author
 
