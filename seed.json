@@ -1,0 +1,28 @@
+{
+  "tickets": [
+    {
+      "employee": "Rahul Sharma",
+      "department": "IT",
+      "issue": "Internet not working",
+      "priority": "High",
+      "technician": "Himanshu",
+      "status": "Open"
+    },
+    {
+      "employee": "Neha Singh",
+      "department": "HR",
+      "issue": "Printer not working",
+      "priority": "Medium",
+      "technician": "Aman",
+      "status": "Open"
+    }
+  ],
+  "assets": [
+    {
+      "name": "Dell Desktop",
+      "serial": "DELL-001",
+      "department": "IT",
+      "condition": "Working"
+    }
+  ]
+}

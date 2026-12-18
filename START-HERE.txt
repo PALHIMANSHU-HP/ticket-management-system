@@ -1,0 +1,66 @@
+TICKET MANAGEMENT SYSTEM - WINDOWS SETUP (HINGLISH)
+
+1. ZIP ko Extract All karo.
+2. VS Code install: https://code.visualstudio.com/download
+3. Node.js 22.13+ install: https://nodejs.org/en/download
+4. VS Code > File > Open Folder > Ticket-Management-System-Express.
+5. Terminal > New Terminal (PowerShell). Run one command at a time:
+
+node -v
+npm install
+$env:ADMIN_PASSWORD="Admin@12345"
+npm start
+
+6. Browser: http://localhost:3000
+Username: admin
+Password: Admin@12345 (first-time example; use your own strong password).
+7. Stop server: Ctrl+C. Restart: npm start. Existing database retains original password.
+
+Do not run app.js directly or use Live Server. If npm.ps1 is blocked, use npm.cmd install and npm.cmd start. Internet is required for npm install.
+Database tickets.db is created automatically. seed.json is reference only.
+
+11. Frontend aur backend kaise connect honge?
+Frontend
+index.html + style.css
+app.js
+Fetch API / HTTP Requests
+server.js
+Node.js + Express.js
+tickets.db
+SQLite Database
+
+12. Project functionality testing checklist
+Project Testing
+0/12 completed
+[ ] Login successfully
+[ ] Create new ticket
+[ ] Change ticket status
+[ ] Check dashboard count
+[ ] Search and filter tickets
+[ ] Add IT asset
+[ ] Schedule maintenance
+[ ] Complete maintenance
+[ ] Search Knowledge Base
+[ ] Export CSV report
+[ ] Restart server and check saved records
+[ ] Logout successfully
+
+13. GitHub par upload karne ka code
+GitHub par repository create karne ke baad VS Code terminal mein ye commands run karo.
+git init
+git add .
+git commit -m "Full Stack Ticket Management System"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/Ticket-Management-System.git
+git push -u origin main
+
+
+YOUR_USERNAME ki jagah apna GitHub username enter karna.
+
+Important information:
+- app.js ko directly run nahi karna hai.
+- index.html ko Live Server se open nahi karna hai.
+- Maintenance schedule karne se pehle IT Assets section mein asset add karna hai.
+- SQLite database automatically create hoga.
+- GitHub Pages par backend directly run nahi hoga.
+Maine is baar purani files ka exact code reproduce karne ke bajaye ek naya simplified full-stack version diya hai, jisme Express.js bhi included hai. Is version mein admin login available hai, lekin employee login, technician login, activity logs aur backup/restore abhi implemented nahi hain. Code ka live execution aur complete browser testing bhi abhi verify nahi hui hai. Isliye GitHub par upload karne se pehle upar di hui testing checklist complete kar lena.

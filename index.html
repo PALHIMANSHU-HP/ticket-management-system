@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <title>Ticket Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- LOGIN PAGE -->
+
+  <div id="loginPage" class="login-page">
+    <form id="loginForm" class="login-card">
+      <div class="logo">TMS</div>
+      <h1>Welcome Back</h1>
+      <p>Ticket Management System</p>
+
+      <label>Username</label>
+      <input name="username"
+             placeholder="Enter username"
+             required>
+
+      <label>Password</label>
+      <input name="password"
+             type="password"
+             placeholder="Enter password"
+             required>
+
+      <button type="submit">Sign In</button>
+      <p id="loginMessage"></p>
+    </form>
+  </div>
+
+  <!-- MAIN APPLICATION -->
+
+  <div id="application" hidden>
+
+    <aside class="sidebar">
+      <h2>TMS <small>Workspace</small></h2>
+
+      <nav>
+        <button data-page="dashboard">Dashboard</button>
+        <button data-page="tickets">Tickets</button>
+        <button data-page="assets">IT Assets</button>
+        <button data-page="maintenance">Maintenance</button>
+        <button data-page="knowledge">Knowledge Base</button>
+      </nav>
+
+      <button id="logoutButton">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <h2>Ticket Management System</h2>
+        <span>Administrator</span>
+      </header>
+
+      <p id="message" role="status"></p>
+
+      <!-- DASHBOARD -->
+
+      <section id="dashboard" class="page">
+
+        <h1>Dashboard</h1>
+        <p>Monitor your IT support operations.</p>
+
+        <div class="stats">
+
+          <div class="stat">
+            <p>Total Tickets</p>
+            <h2 id="total">0</h2>
+          </div>
+
+          <div class="stat red">
+            <p>Open Tickets</p>
+            <h2 id="open">0</h2>
+          </div>
+
+          <div class="stat orange">
+            <p>In Progress</p>
+            <h2 id="progress">0</h2>
+          </div>
+
+          <div class="stat green">
+            <p>Resolved</p>
+            <h2 id="resolved">0</h2>
+          </div>
+
+          <div class="stat">
+            <p>Total Assets</p>
+            <h2 id="assetCount">0</h2>
+          </div>
+
+          <div class="stat orange">
+            <p>Scheduled Maintenance</p>
+            <h2 id="maintenanceCount">0</h2>
+          </div>
+
+        </div>
+
+        <div class="panel">
+          <h2>Resolution Performance</h2>
+          <h1 id="resolutionRate">0%</h1>
+          <progress id="resolutionBar"
+                    value="0" max="100"></progress>
+        </div>
+
+      </section>
+
+      <!-- TICKET MANAGEMENT -->
+
+      <section id="tickets" class="page" hidden>
+
+        <h1>Ticket Management</h1>
+
+        <form id="ticketForm" class="panel">
+
+          <h2>Create New Ticket</h2>
+
+          <div class="form-grid">
+
+            <input name="employee"
+                   placeholder="Employee Name" required>
+
+            <select name="department" required>
+              <option value="">Select Department</option>
+              <option>IT</option>
+              <option>HR</option>
+              <option>Finance</option>
+              <option>Sales</option>
+              <option>Operations</option>
+              <option>Customer Support</option>
+            </select>
+
+            <select name="priority">
+              <option>Low</option>
+              <option selected>Medium</option>
+              <option>High</option>
+            </select>
+
+            <input name="technician"
+                   placeholder="Assigned Technician">
+
+          </div>
+
+          <textarea name="issue"
+                    placeholder="Describe technical issue"
+                    required></textarea>
+
+          <button type="submit">Create Ticket</button>
+
+        </form>
+
+        <div class="panel">
+
+          <h2>All Tickets</h2>
+
+          <div class="toolbar">
+
+            <input id="ticketSearch"
+                   placeholder="Search tickets...">
+
+            <select id="statusFilter">
+              <option value="">All Status</option>
+              <option>Open</option>
+              <option>In Progress</option>
+              <option>Resolved</option>
+            </select>
+
+            <button id="exportTickets">
+              Export CSV
+            </button>
+
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Employee</th>
+                  <th>Department</th>
+                  <th>Issue</th>
+                  <th>Priority</th>
+                  <th>Technician</th>
+                  <th>Status</th>
+                  <th>Resolution</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="ticketTable"></tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ASSET MANAGEMENT -->
+
+      <section id="assets" class="page" hidden>
+
+        <h1>IT Asset Management</h1>
+
+        <form id="assetForm" class="panel">
+
+          <h2>Add New Asset</h2>
+
+          <div class="form-grid">
+
+            <input name="name"
+                   placeholder="Device Name" required>
+
+            <input name="serial"
+                   placeholder="Serial Number" required>
+
+            <input name="department"
+                   placeholder="Department" required>
+
+            <select name="condition">
+              <option>Working</option>
+              <option>Under Repair</option>
+              <option>Retired</option>
+            </select>
+
+          </div>
+
+          <button type="submit">Add Asset</button>
+
+        </form>
+
+        <div class="panel">
+          <h2>Asset Inventory</h2>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Device</th>
+                  <th>Serial Number</th>
+                  <th>Department</th>
+                  <th>Condition</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="assetTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- MAINTENANCE MANAGEMENT -->
+
+      <section id="maintenance" class="page" hidden>
+
+        <h1>Maintenance Management</h1>
+
+        <form id="maintenanceForm" class="panel">
+
+          <h2>Schedule Maintenance</h2>
+
+          <div class="form-grid">
+
+            <select name="asset_id"
+                    id="assetSelect" required>
+              <option value="">Select Asset</option>
+            </select>
+
+            <input type="date"
+                   name="service_date" required>
+
+            <input name="technician"
+                   placeholder="Technician Name"
+                   required>
+
+          </div>
+
+          <textarea name="description"
+                    placeholder="Maintenance work details"
+                    required></textarea>
+
+          <button type="submit">
+            Schedule Maintenance
+          </button>
+
+        </form>
+
+        <div class="panel">
+
+          <h2>Maintenance History</h2>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Asset</th>
+                  <th>Service Date</th>
+                  <th>Technician</th>
+                  <th>Description</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="maintenanceTable"></tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- KNOWLEDGE BASE -->
+
+      <section id="knowledge" class="page" hidden>
+
+        <h1>Knowledge Base</h1>
+        <p>Technical troubleshooting and support guides.</p>
+
+        <input id="knowledgeSearch"
+               placeholder="Search technical problems...">
+
+        <div id="knowledgeList"></div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+
+</body>
+</html>

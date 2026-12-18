@@ -1,0 +1,16 @@
+{
+  "name": "ticket-management-system",
+  "version": "2.0.0",
+  "description": "Full Stack Ticket Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-session": "^1.18.1"
+  }
+}
